@@ -59,6 +59,16 @@
  29.Modbus_TCP_Server：Modbus TCP Server example
 
  30.facory_routine：DHCP + HTTP Server + NetBIOS example
+ 
+ 31.Factory Fimrware
+ 
+ 32.TLS example: TLS handshake with baidu.com
+
+ 33.MQTTS&Adafruit: Adafruit Example using MQTTS
+
+ 34.RTTHREAD+TCP: Hosting TCP Client and server using RTThread
+
+ 35.RTTHREAD+UDP: Hosting UDP server using RTThread
 
 
    #### Technical Support

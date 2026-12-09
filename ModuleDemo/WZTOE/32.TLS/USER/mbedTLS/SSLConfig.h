@@ -104,6 +104,18 @@
 
 #define MBEDTLS_XTEA_C
 
+// During testing , baidu need these.
+
+/* Modern servers only offer ECDHE key exchange. */
+#define MBEDTLS_KEY_EXCHANGE_ECDHE_RSA_ENABLED     /* server has an RSA certificate */
+#define MBEDTLS_ECDH_C                             /* elliptic-curve Diffie-Hellman */
+#define MBEDTLS_ECP_DP_SECP256R1_ENABLED           /* most common curve */
+#define MBEDTLS_ECP_DP_CURVE25519_ENABLED          /* X25519, also very common */
+
+/* Optional: servers with an EC certificate (many CDNs) */
+#define MBEDTLS_KEY_EXCHANGE_ECDHE_ECDSA_ENABLED
+#define MBEDTLS_ECDSA_C
+
 #define MBEDTLS_MPI_MAX_SIZE 1024      /**< Maximum number of bytes for usable MPIs. */
 #define MBEDTLS_ENTROPY_MAX_SOURCES 10 /**< Maximum number of sources supported */
 #if defined(MBEDTLS_USER_CONFIG_FILE)

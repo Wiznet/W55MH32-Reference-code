@@ -1,12 +1,13 @@
 /**
  * @file	userHandler.c
  * @brief	User Control Example
- * @version 1.0
+ * @version 1.1
  * @date	2014/07/15
  * @par Revision
  *			2014/07/15 - 1.0 Release
+            2026/12/01 - SDIO overflow bug
  * @author
- * \n\n @par Copyright (C) 1998 - 2014 WIZnet. All rights reserved.
+ * \n\n @par Copyright (C) 1998 - 2026 WIZnet. All rights reserved.
  */
 
 #include <stdio.h>
@@ -38,7 +39,7 @@ extern uint8_t      usb_data[20][255];
 extern uint16_t     usb_data_len[20];
 extern uint8_t      data_cnt;
 extern uint8_t      file_cnt;
-extern uint8_t      file_name[20][255];
+extern uint8_t      file_name[][255];
 
 uint8_t send_data[2048];
 
@@ -90,7 +91,8 @@ uint8_t predefined_get_cgi_processor(uint8_t *uri_name, uint8_t *buf, uint16_t *
             // printf("send_data:%s\r\n", send_data);
             *len = sprintf((char *)buf, "$('sd-textbox').value=\"%s\";", send_data);
             memset(send_data, 0, sizeof(send_data));
-            memset(file_name, 0, sizeof(file_name));
+            // file_cnt to 0 makes file_name[file_cnt] starts from 0 and replace string
+            // memset(file_name, 0, sizeof(file_name));
             file_cnt = 0;
         }
     }

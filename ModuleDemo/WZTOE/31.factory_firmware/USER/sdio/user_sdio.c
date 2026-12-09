@@ -6,8 +6,11 @@
 #include "sdio_test.h"
 #include "ff.h"
 
+// Holds the SDIO limit
+#define MAX_SDCARD_ENTRIES  20
+
 uint8_t file_cnt           = 0;
-uint8_t file_name[20][255] = {0};
+uint8_t file_name[MAX_SDCARD_ENTRIES][255] = {0};
 
 int get_sd_filename(void)
 {
@@ -23,7 +26,9 @@ int get_sd_filename(void)
     uint32_t cnt = 0;
     char     name[256];
 
+    printf("[sd] mount...\r\n");
     res_sd = f_mount(&fs, "0:", 1);
+    printf("[sd] mount=%d\r\n", res_sd);
     if (res_sd != FR_OK)
     {
         printf("Failed to mount file system (%d)\r\n", res_sd);
@@ -31,6 +36,7 @@ int get_sd_filename(void)
     }
 
     res_sd = f_opendir(&dirinf, "/");
+    printf("[sd] opendir=%d\r\n", res_sd);
     if (res_sd != FR_OK)
     {
         printf("Failed to open root directory (%d)\r\n", res_sd);
@@ -40,8 +46,15 @@ int get_sd_filename(void)
     fileinf.lfname = name;
     fileinf.lfsize = 256;
 
+    file_cnt = 0;                                   // start fresh every call
     for (cnt = 0;; cnt++)
     {
+        if (file_cnt >= sizeof file_name / sizeof file_name[0])   // array full (70)
+        {
+            printf("[sd] list full, stop\r\n");
+            break;
+        }
+
         res_sd = f_readdir(&dirinf, &fileinf);
         if (res_sd != FR_OK || fileinf.fname[0] == 0)
         {
@@ -53,6 +66,8 @@ int get_sd_filename(void)
             continue;
         }
 
+        printf("[sd] %u: %s\r\n", (unsigned)file_cnt, fileinf.lfname[0] ? fileinf.lfname : fileinf.fname);
+
         if (strcmp((char *)fileinf.lfname, "") == 0)
         {
             strcpy((char *)file_name[file_cnt++], (char *)fileinf.fname);
@@ -63,6 +78,7 @@ int get_sd_filename(void)
         }
     }
     f_mount(NULL, "0:", 1);
+    printf("[sd] done, %u files\r\n", (unsigned)file_cnt);
     return 1;
 }
 

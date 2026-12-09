@@ -60,6 +60,16 @@
 
 30.facory_routine：DHCP+HTTP Server+NetBIOS示例
 
+31.Factory Fimrware
+
+32.TLS example: TLS 连接 baidu.com 示例
+
+33.MQTTS&Adafruit: 通过MQTTS协议连接Adafruit并实现数据交互 
+
+34.RTTHREAD+TCP: 通过 RTThread 开启 TCP客户端 + 服务器
+
+35.RTTHREAD+UDP: 通过 RTThread 开启 UDP 服务器
+
 
 #### 技术支持
 

@@ -47,7 +47,7 @@ static uint8_t http_rx_ethernet_buf[ETHERNET_BUF_MAX_SIZE] = {0};
 static uint8_t socknumlist[1] = {SOCK_HTTPS};
 int main(void)
 {
-    char page[2048], mac[20], ip[20], sn[20], gw[20], dns[20];
+    char page[4096], mac[20], ip[20], sn[20], gw[20], dns[20];
     wiz_NetInfo net_info;
     /* hardware initialization */
     rcc_clk_config();

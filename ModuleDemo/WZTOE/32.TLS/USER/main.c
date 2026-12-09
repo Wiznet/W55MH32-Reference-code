@@ -46,7 +46,7 @@ wiz_NetInfo default_net_info = {
 
 uint8_t ethernet_buf[ETHERNET_BUF_MAX_SIZE] = {0};
 
-uint8_t ssl_target_ip[4] = {182, 61, 244, 181}; // baidu
+uint8_t ssl_target_ip[4] = {220, 181, 111, 1}; // baidu, ip renewed 2026/12/08
 
 wiz_tls_context tlsContext;
 
