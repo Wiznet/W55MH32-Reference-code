@@ -28,7 +28,7 @@ int main(void)
     printf("SYSCLK: %3.1fMhz, HCLK: %3.1fMhz, PCLK1: %3.1fMhz, PCLK2: %3.1fMhz, ADCCLK: %3.1fMhz\n",
            (float)clocks.SYSCLK_Frequency / 1000000, (float)clocks.HCLK_Frequency / 1000000,
            (float)clocks.PCLK1_Frequency / 1000000, (float)clocks.PCLK2_Frequency / 1000000, (float)clocks.ADCCLK_Frequency / 1000000);
-    printf("GPIO IO Out Tset.\n");
+    printf("GPIO IO Out Test.\n");
     GPIO_Configuration();
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO, ENABLE);       // remap needs the AFIO clock
     GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE);   // free PA15, PB3, PB4; keep SWD
