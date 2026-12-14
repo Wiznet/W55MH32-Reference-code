@@ -61,8 +61,8 @@ uint16_t Internal_ReadMultiBlocks(uint32_t Memory_Offset, uint8_t *Readbuff, uin
 
 uint16_t Internal_Flash_GetStatus(uint8_t lun)
 {
-    Mass_Block_Count[lun] = 100;
-    Mass_Block_Size[lun]  = 0x800;
+    Mass_Block_Count[lun] = 50;
+    Mass_Block_Size[lun]  = 0x1000;
     return MAL_OK;
 }
 
